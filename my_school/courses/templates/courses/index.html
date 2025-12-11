@@ -1,0 +1,18 @@
+{% extends "courses/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Our Courses</h2>
+<p class="lead">Choose your favorite course and start learning!</p>
+
+<div class="grid">
+    {% for i in "123456" %}
+    <div class="card">
+        <h3>Course {{ i }}</h3>
+        <p class="desc">This is the description of course {{ i }}.</p>
+        <a href="#" class="btn">Enroll</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

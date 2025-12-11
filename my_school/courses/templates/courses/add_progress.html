@@ -1,0 +1,12 @@
+{% extends 'courses/base.html' %}
+{% block title %}Добавить оценки — {{ course.name }}{% endblock %}
+{% block content %}
+  <h1 class="page-title">Добавить оценки — {{ course.name }}</h1>
+
+  <form method="post" style="max-width:540px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Сохранить</button>
+    <a class="btn btn-outline" href="{% url 'ielts_progress' course.id %}">Отмена</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ course.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .students {
+            margin-top: 20px;
+        }
+        .student-card {
+            background: #f0f4ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+        .student-card:hover {
+            background: #dce6ff;
+            transform: scale(1.02);
+        }
+        a.button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        a.button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ course.name }}</h1>
+        <p>{{ course.description }}</p>
+
+        <h2>Студенты курса:</h2>
+        <div class="students">
+            {% for student in course.students.all %}
+                <div class="student-card">
+                    <strong>{{ student.first_name }} {{ student.last_name }}</strong><br>
+                    Email: {{ student.email }}
+                </div>
+            {% empty %}
+                <p>Студентов пока нет.</p>
+            {% endfor %}
+        </div>
+
+        <br>
+        <a class="button" href="{% url 'ielts_progress' course.id %}">Посмотреть IELTS прогресс</a>
+    </div>
+</body>
+</html>

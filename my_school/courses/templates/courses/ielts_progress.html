@@ -1,0 +1,25 @@
+{% extends 'courses/base.html' %}
+{% block title %}IELTS — {{ course.name }}{% endblock %}
+{% block content %}
+  <h1 class="page-title">IELTS — {{ course.name }}</h1>
+
+  <a class="btn" href="{% url 'add_progress' course.id %}">Добавить оценки</a>
+
+  <table class="table">
+    <tr>
+      <th>Студент</th><th>Listening</th><th>Reading</th><th>Writing</th><th>Speaking</th><th>Average</th>
+    </tr>
+    {% for p in progress_list %}
+    <tr>
+      <td>{{ p.student.first_name }} {{ p.student.last_name }}</td>
+      <td>{{ p.listening }}</td>
+      <td>{{ p.reading }}</td>
+      <td>{{ p.writing }}</td>
+      <td>{{ p.speaking }}</td>
+      <td>{{ p.average_score }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Оценок пока нет.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

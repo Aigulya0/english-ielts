@@ -1,0 +1,20 @@
+{% extends 'courses/base.html' %}
+{% block title %}Все курсы{% endblock %}
+
+{% block content %}
+  <h1 class="page-title">Список курсов</h1>
+  <div class="grid">
+    {% for course in courses %}
+      <div class="card">
+        <h3>{{ course.name }}</h3>
+        <p class="desc">{{ course.description|truncatewords:20 }}</p>
+        <div class="card-actions">
+          <a class="btn" href="{% url 'course_detail' course.id %}">Подробнее</a>
+          <a class="btn btn-outline" href="{% url 'ielts_progress' course.id %}">IELTS</a>
+        </div>
+      </div>
+    {% empty %}
+      <p>Курсов пока нет.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
